@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+	<!-- Esta tarea copia automáticamente el .exe a la carpeta del proyecto padre al compilar -->
+	<Target Name="CopiarHijo" AfterTargets="Build">
+		<Copy SourceFiles="$(OutputPath)$(AssemblyName).exe" DestinationFolder="..\Desafio_DI_PSP_NelsonG_GloriaC\bin\Debug\net9.0-windows\" />
+	</Target>
+
+</Project>
