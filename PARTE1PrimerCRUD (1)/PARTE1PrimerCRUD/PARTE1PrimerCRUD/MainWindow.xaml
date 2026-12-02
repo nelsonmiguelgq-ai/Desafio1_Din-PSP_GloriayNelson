@@ -17,10 +17,29 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Gestión de estudiantes"
-                   FontSize="25"
-                   FontWeight="Bold"
-                   Margin="0,0,0,18"/>
+        <!-- Fila 0: Título a la izquierda y estado del archivo a la derecha -->
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Gestión de estudiantes"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"/>
+
+            <TextBox x:Name="txtContenidoArchivo"
+         IsReadOnly="True"
+         TextWrapping="Wrap"
+                      HorizontalAlignment="Right"
+         VerticalScrollBarVisibility="Auto"
+                    Width="300"
+                              AcceptsReturn="True"         Margin="0,0,0,12"/>
+        </Grid>
 
         <WrapPanel Grid.Row="1" Margin="0,0,0,15">
             <Button Content="Actualizar"
@@ -46,6 +65,12 @@
                     Height="34"
                     Margin="0,0,10,5"
                     Click="Eliminar_Click"/>
+
+            <Button Content="Cargar archivo"
+                    Width="100"
+                    Height="34"
+                    Margin="0,0,10,5"
+                    Click="Button_Click_1"/>
         </WrapPanel>
 
         <DataGrid x:Name="dgEstudiantes"

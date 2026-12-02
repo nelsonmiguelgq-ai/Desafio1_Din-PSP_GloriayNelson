@@ -11,6 +11,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Microsoft.Win32;
+using System.IO;
 
 namespace PARTE1PrimerCRUD
 {
@@ -74,5 +76,28 @@ namespace PARTE1PrimerCRUD
         {
 
         }
-    }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog open = new OpenFileDialog();
+            open.InitialDirectory = "c:\\"; // directorio inicial
+            open.Filter = "Archivos de texto (*.txt;*.csv)|*.txt;*.csv|Todos los archivos (*.*)|*.*";
+            open.FilterIndex = 1;
+            open.RestoreDirectory = true;
+
+            if (open.ShowDialog() == true)
+            {
+                string filePath = open.FileName;
+
+                // Solo la ruta en el MessageBox
+                MessageBox.Show(filePath);
+
+                // El título del archivo (nombre + extensión) en el TextBox
+                txtContenidoArchivo.Text = System.IO.Path.GetFileName(filePath);
+            }
+       
+            }
+
+        }
+    
 }
